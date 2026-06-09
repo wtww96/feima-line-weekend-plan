@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>上海 ⇄ 江阴定山飞马线周末徒步计划</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c2430;
+      --muted: #667386;
+      --line: #dce4ea;
+      --paper: #ffffff;
+      --soft: #f3f6f4;
+      --green: #276b53;
+      --deep: #143d45;
+      --blue: #2b6f9f;
+      --amber: #af6b14;
+      --risk: #b33b2e;
+      --rain: #406f9e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: var(--soft);
+      line-height: 1.62;
+    }
+    header {
+      min-height: 68vh;
+      display: grid;
+      align-items: end;
+      color: #fff;
+      padding: 42px 20px;
+      background:
+        linear-gradient(180deg, rgba(18, 31, 34, .08) 0%, rgba(18, 31, 34, .76) 76%),
+        url("assets/files/pic_1597973538.png") center 44% / cover no-repeat;
+    }
+    .wrap { width: min(1120px, calc(100% - 38px)); margin: 0 auto; }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(34px, 7vw, 72px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+    h2 { margin: 0 0 16px; font-size: 26px; line-height: 1.25; letter-spacing: 0; }
+    h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: 0; }
+    p { margin: 0 0 12px; }
+    a { color: var(--blue); }
+    main { padding: 26px 0 56px; }
+    section {
+      margin: 22px 0;
+      padding: 26px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .subtitle { max-width: 820px; color: rgba(255,255,255,.93); font-size: 18px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 6px 12px;
+      border: 1px solid rgba(255,255,255,.32);
+      border-radius: 6px;
+      background: rgba(255,255,255,.15);
+      color: #fff;
+      font-weight: 750;
+      backdrop-filter: blur(8px);
+    }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .stat {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfdfc;
+    }
+    .stat strong { display: block; color: var(--deep); font-size: 23px; line-height: 1.2; }
+    .stat span { color: var(--muted); font-size: 14px; }
+    .plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+    .plan-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+    .plan-head {
+      padding: 18px;
+      color: #fff;
+      background: linear-gradient(135deg, #205e4a, #2e7d5d);
+    }
+    .plan-card.train .plan-head { background: linear-gradient(135deg, #225b82, #3b80ad); }
+    .plan-head p { color: rgba(255,255,255,.9); margin: 0; }
+    .plan-body { padding: 18px; }
+    .timeline {
+      display: grid;
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+    .step {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .step:last-child { border-bottom: 0; padding-bottom: 0; }
+    .step time { color: var(--deep); font-weight: 850; white-space: nowrap; }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .compare-box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fbfdff;
+    }
+    .compare-box strong { display: block; margin-bottom: 6px; color: var(--deep); }
+    .weekend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .day-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .day-head {
+      padding: 16px 18px;
+      color: #fff;
+      background: linear-gradient(135deg, #385f69, #5f8791);
+    }
+    .day-card.prefer .day-head { background: linear-gradient(135deg, #2a6b50, #4c916d); }
+    .day-head p { margin: 0; color: rgba(255,255,255,.9); }
+    .day-body { padding: 16px 18px 18px; }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: #e6f3eb;
+      color: #1c6845;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .tag.warn { background: #fff2dd; color: #8c5507; }
+    .tag.risk { background: #ffe9e5; color: #9f3428; }
+    .tag.blue { background: #e9f2fb; color: #225f8e; }
+    .weather-strip {
+      overflow-x: auto;
+      padding: 4px 0 12px;
+      margin: 4px -2px 12px;
+    }
+    .weather-track {
+      min-width: 860px;
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+    .weather-item {
+      position: relative;
+      min-height: 154px;
+      padding: 13px 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(180deg, #fbfdff, #f3f8fb);
+      text-align: center;
+    }
+    .weather-item.rain { background: linear-gradient(180deg, #f0f7ff, #e8f0f7); }
+    .weather-item.sunset { background: linear-gradient(180deg, #fff7eb, #f4efe8); }
+    .weather-item .clock { display: block; color: var(--muted); font-size: 13px; font-weight: 800; }
+    .weather-icon { font-size: 30px; line-height: 1.2; margin: 8px 0 4px; }
+    .temp { color: var(--deep); font-size: 20px; font-weight: 850; }
+    .weather-small { color: var(--muted); font-size: 12px; line-height: 1.35; }
+    .sunline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .model-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+    .model-box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 11px;
+      background: #fbfdff;
+      font-size: 14px;
+    }
+    .ticket-row { display: grid; gap: 12px; margin: 14px 0; }
+    .ticket {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(180deg, #ffffff, #f6fafc);
+      padding: 14px;
+    }
+    .ticket-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .train-no { color: var(--blue); font-size: 22px; font-weight: 900; }
+    .seat { color: var(--muted); font-size: 13px; }
+    .station-line {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+      text-align: center;
+    }
+    .station strong { display: block; color: var(--deep); font-size: 21px; line-height: 1.2; }
+    .station span { color: var(--muted); font-size: 13px; }
+    .arrow { color: var(--muted); font-weight: 900; }
+    .two { display: grid; grid-template-columns: 1.05fr .95fr; gap: 18px; align-items: start; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; overflow-wrap: anywhere; }
+    th, td { border-bottom: 1px solid var(--line); padding: 12px 10px; text-align: left; vertical-align: top; }
+    th { color: var(--deep); background: #eef5f4; font-weight: 800; }
+    tr:last-child td { border-bottom: 0; }
+    .time { color: var(--deep); font-weight: 850; white-space: nowrap; }
+    .route-panel {
+      min-height: 430px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: linear-gradient(180deg, #edf7f3, #f9fbfb);
+      overflow: hidden;
+    }
+    .route-map { display: block; width: 100%; height: 430px; }
+    .legend, .source {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .photo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .photo-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .photo-card.wide { grid-column: span 2; }
+    .photo-card img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #e7ecea; }
+    .photo-card.wide img { aspect-ratio: 16 / 10; }
+    .photo-card div { padding: 12px 13px 14px; }
+    .notice {
+      padding: 14px 16px;
+      border-left: 5px solid var(--risk);
+      background: #fff6f3;
+      border-radius: 6px;
+    }
+    .notice strong { color: var(--risk); }
+    .ok {
+      padding: 14px 16px;
+      border-left: 5px solid var(--green);
+      background: #f1faf4;
+      border-radius: 6px;
+    }
+    .compact-list { margin: 0; padding-left: 20px; }
+    .compact-list li { margin: 5px 0; }
+    footer { color: var(--muted); padding: 0 0 34px; font-size: 13px; }
+    @media (max-width: 900px) {
+      header { min-height: 64vh; padding: 32px 18px; }
+      .wrap { width: min(100% - 28px, 1120px); }
+      section { padding: 20px 16px; margin: 16px 0; }
+      .stats, .plan-grid, .compare, .weekend-grid, .model-grid, .two, .photo-grid { grid-template-columns: 1fr; }
+      .photo-card.wide { grid-column: auto; }
+      table, thead, tbody, tr, th, td { display: block; width: 100%; }
+      thead { display: none; }
+      tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+      td { border-bottom: 0; padding: 5px 0; }
+      td::before {
+        content: attr(data-label);
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 750;
+      }
+      .time { white-space: normal; word-break: keep-all; }
+      .route-map { height: 340px; }
+      .route-panel { min-height: 340px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>江阴定山飞马线<br>周末徒步计划</h1>
+      <p class="subtitle">上海出发，周六或周日一日往返都可选。按 KMZ 实测轨迹和公开游记核对：线路约 9 km，累计爬升在 700-800 m 量级，山顶能看江阴城区、湖面和长江方向；周六偏阴有降雨分歧，周日更偏晴热。</p>
+      <div class="pills">
+        <span class="pill">10:30 左右开走</span>
+        <span class="pill">徒步按 4.5-5 小时排</span>
+        <span class="pill">自驾 / 高铁两套方案</span>
+        <span class="pill">周六 / 周日自行选择</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>这趟怎么安排</h2>
+      <div class="stats">
+        <div class="stat"><strong>9.09 km</strong><span>KMZ 轨迹距离</span></div>
+        <div class="stat"><strong>837 m</strong><span>KMZ 记录累计爬升</span></div>
+        <div class="stat"><strong>10:30</strong><span>合理开始徒步时间</span></div>
+        <div class="stat"><strong>15:30</strong><span>正常回到起点</span></div>
+      </div>
+      <p class="ok">不用很早起。自驾按 08:00 从九亭出发；高铁按 G3272 到江阴后打车进山，两种方式都能在 10:30 左右开始爬。真正需要卡住的是返程：16:00 前下山，才有时间换衣、吃饭和赶 G8329。</p>
+    </section>
+
+    <section>
+      <h2>交通方案对比</h2>
+      <div class="plan-grid">
+        <article class="plan-card">
+          <div class="plan-head">
+            <h3>方案 A：自驾</h3>
+            <p>8 点出发即可，节奏最自由，下山后换衣和吃饭都方便。</p>
+          </div>
+          <div class="plan-body">
+            <div class="timeline">
+              <div class="step"><time>07:40</time><div>九亭地铁站集合，早餐提前解决，检查水、雨衣、登山鞋、干衣和充电宝。</div></div>
+              <div class="step"><time>08:00</time><div>从九亭出发，直接开到定山飞马线起点附近停车点，中途不安排服务区停留。</div></div>
+              <div class="step"><time>10:15</time><div>到起点附近，停车、上厕所、整理装备，确认离线轨迹。</div></div>
+              <div class="step"><time>10:30</time><div>开始徒步，按 4.5-5 小时排，15:30 前后回到起点。</div></div>
+              <div class="step"><time>15:30</time><div>回到车边，换干衣、处理鞋底泥土，开车人休息一下。</div></div>
+              <div class="step"><time>16:20</time><div>江阴市区早晚餐；18:00 前后返沪更舒服。</div></div>
+            </div>
+            <div class="compare">
+              <div class="compare-box"><strong>优点</strong>时间弹性最大；下山后可直接换衣休整；晚餐地点选择多。</div>
+              <div class="compare-box"><strong>注意</strong>停车可能紧张；回沪遇周末晚高峰；开车人不能喝酒，累了就近休息。</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="plan-card train">
+          <div class="plan-head">
+            <h3>方案 B：高铁 + 打车</h3>
+            <p>按 G3272 去、G8329 回，不用太早起，返程时间也够吃饭。</p>
+          </div>
+          <div class="plan-body">
+            <div class="timeline">
+              <div class="step"><time>08:00</time><div>到上海虹桥站，站内买早餐、水和路餐。</div></div>
+              <div class="step"><time>08:34</time><div>G3272 上海虹桥 → 江阴，09:38 到。</div></div>
+              <div class="step"><time>09:45</time><div>江阴站打车到起点；江阴站到起点直线约 8.3 km，实际按 20-30 分钟含等车。</div></div>
+              <div class="step"><time>10:20</time><div>起点整理、热身、补水；不拼车，直接叫网约车到停车点/起点。</div></div>
+              <div class="step"><time>10:30</time><div>开始徒步；正常 15:30 前后回到起点。</div></div>
+              <div class="step"><time>18:06</time><div>G8329 江阴 → 上海虹桥，19:37 到。16:40 前到市区或车站周边吃饭更稳。</div></div>
+            </div>
+            <div class="ticket-row">
+              <div class="ticket">
+                <div class="ticket-top"><span class="train-no">G3272</span><span class="seat">二等座：有票</span></div>
+                <div class="station-line">
+                  <div class="station"><strong>08:34</strong><span>上海虹桥</span></div>
+                  <div class="arrow">1小时04分 →</div>
+                  <div class="station"><strong>09:38</strong><span>江阴</span></div>
+                </div>
+              </div>
+              <div class="ticket">
+                <div class="ticket-top"><span class="train-no">G8329</span><span class="seat">二等座：有票</span></div>
+                <div class="station-line">
+                  <div class="station"><strong>18:06</strong><span>江阴</span></div>
+                  <div class="arrow">1小时31分 →</div>
+                  <div class="station"><strong>19:37</strong><span>上海虹桥</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="compare">
+              <div class="compare-box"><strong>优点</strong>不用开长途；到站时间清楚；18:06 返程不算太晚。</div>
+              <div class="compare-box"><strong>注意</strong>16:00 前要下山；起点偏山脚，返程去江阴站不一定随叫随有，建议 15:10 开始看网约车、15:30 前叫车；水和路餐要在虹桥或江阴站买齐。</div>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="source">车次来自 12306 查询：G3272 上海虹桥 08:34 → 江阴 09:38；G8329 江阴 18:06 → 上海虹桥 19:37。周六、周日查询到的时间一致，余票和票价以 12306 App 最终展示为准。公开游记显示定山入口周末车流较多，但未能证明山脚返程网约车稳定；江阴站端已有网约车接站区，站端接送更规范。</p>
+    </section>
+
+    <section>
+      <h2>周六 / 周日天气选择</h2>
+      <div class="weekend-grid">
+        <article class="day-card">
+          <div class="day-head">
+            <h3>周六 6 月 13 日</h3>
+            <p>模型分歧较大：有模型报阴天低降水，也有模型报小雨偏凉。按保守策略看，不如周日稳定。</p>
+          </div>
+          <div class="day-body">
+            <div class="weather-strip" aria-label="周六小时天气时间轴">
+              <div class="weather-track">
+                <div class="weather-item"><span class="clock">08:00</span><div class="weather-icon">☁</div><div class="temp">24℃</div><div class="weather-small">阴<br>集合/出发</div></div>
+                <div class="weather-item"><span class="clock">10:00</span><div class="weather-icon">☁</div><div class="temp">26℃</div><div class="weather-small">阴<br>到山脚</div></div>
+                <div class="weather-item rain"><span class="clock">12:00</span><div class="weather-icon">🌦</div><div class="temp">25℃</div><div class="weather-small">小毛毛雨信号<br>降水约 18%</div></div>
+                <div class="weather-item rain"><span class="clock">14:00</span><div class="weather-icon">🌧</div><div class="temp">23℃</div><div class="weather-small">小毛毛雨信号<br>阵风偏强</div></div>
+                <div class="weather-item"><span class="clock">16:00</span><div class="weather-icon">☁</div><div class="temp">24℃</div><div class="weather-small">阴<br>下山收尾</div></div>
+                <div class="weather-item sunset"><span class="clock">19:04</span><div class="weather-icon">🌅</div><div class="temp">日落</div><div class="weather-small">不要拖到天黑</div></div>
+              </div>
+            </div>
+            <div class="model-grid">
+              <div class="model-box"><strong>Best Match</strong><br>21.5-25.9℃，午后小毛毛雨，最高降水概率 22%。</div>
+              <div class="model-box"><strong>GFS</strong><br>22.1-30.9℃，阴到局部晴，降水概率最高 6%。</div>
+              <div class="model-box"><strong>CMA / ICON</strong><br>CMA 报小雨偏凉；ICON 报上午小雨、午后阴。</div>
+            </div>
+            <p class="notice"><strong>选择建议：</strong>如果只能周六去，也能走，但要带雨衣，山脊和碎石下坡按湿滑处理；若周五晚仍有雨或大风预警，优先改周日。</p>
+          </div>
+        </article>
+
+        <article class="day-card prefer">
+          <div class="day-head">
+            <h3>周日 6 月 14 日</h3>
+            <p>多模型更一致：偏晴或多云，降水信号弱；缺点是更热，防晒和补水要求更高。</p>
+          </div>
+          <div class="day-body">
+            <div class="weather-strip" aria-label="周日小时天气时间轴">
+              <div class="weather-track">
+                <div class="weather-item"><span class="clock">08:00</span><div class="weather-icon">☁</div><div class="temp">24℃</div><div class="weather-small">阴/多云<br>出发舒适</div></div>
+                <div class="weather-item"><span class="clock">10:00</span><div class="weather-icon">⛅</div><div class="temp">27℃</div><div class="weather-small">局部多云<br>到山脚</div></div>
+                <div class="weather-item"><span class="clock">12:00</span><div class="weather-icon">🌤</div><div class="temp">29℃</div><div class="weather-small">大部晴朗<br>UV 高</div></div>
+                <div class="weather-item"><span class="clock">14:00</span><div class="weather-icon">☀</div><div class="temp">30℃</div><div class="weather-small">晴<br>注意暴晒</div></div>
+                <div class="weather-item"><span class="clock">16:00</span><div class="weather-icon">☀</div><div class="temp">31℃</div><div class="weather-small">晴<br>下山补水</div></div>
+                <div class="weather-item sunset"><span class="clock">19:05</span><div class="weather-icon">🌅</div><div class="temp">日落</div><div class="weather-small">返程时段</div></div>
+              </div>
+            </div>
+            <div class="model-grid">
+              <div class="model-box"><strong>Best Match</strong><br>20.2-30.8℃，白天转晴，最高降水概率 30% 但小时降水量为 0。</div>
+              <div class="model-box"><strong>GFS</strong><br>21.2-31.6℃，晴到阴，降水概率最高 6%。</div>
+              <div class="model-box"><strong>ICON</strong><br>19.7-31.4℃，局部多云到晴，无明显降水。</div>
+            </div>
+            <p class="ok"><strong>选择建议：</strong>周日更适合拍照和走山脊，但更热。水按 2 L 准备，帽子、防晒和电解质比周六更重要。</p>
+          </div>
+        </article>
+      </div>
+      <p class="source">天气核对：Open-Meteo Best Match、GFS Global、CMA GRAPES Global、ICON Global 多模型；wttr.in 本次只覆盖到 6 月 11 日，7timer 未返回可解析周末数据，所以未作为周末判断依据。</p>
+    </section>
+
+    <section class="two">
+      <div>
+        <h2>线路与强度</h2>
+        <table>
+          <tbody>
+            <tr><td data-label="项目" class="time">轨迹来源</td><td data-label="说明">用户提供 KMZ：2026-04-25 定山飞马线，起终点接近，环线。</td></tr>
+            <tr><td data-label="项目" class="time">起点坐标</td><td data-label="说明">120.362395, 31.871148，海拔约 20 m。公开游记提到常见入口在云亭街道定山村“护林防火看护点”附近，周末停车会紧张。</td></tr>
+            <tr><td data-label="项目" class="time">距离 / 爬升</td><td data-label="说明">KMZ：约 9.09 km，累计爬升约 837 m，最高约 269 m。公开游记也描述为约 8.5-9 km、累计爬升 700-800 m。</td></tr>
+            <tr><td data-label="项目" class="time">地形</td><td data-label="说明">竹林、土坡、碎石小路、山脊视野、盘山路混合；部分路段可能需要手脚并用或借助绳索，雨后下坡要保守。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="route-panel">
+          <svg class="route-map" viewBox="0 0 720 520" role="img" aria-label="飞马线轨迹示意图">
+            <rect width="720" height="520" fill="#eef7f2"></rect>
+            <path d="M0 430 C120 360 150 330 240 340 S400 420 720 360" fill="none" stroke="#dbe8df" stroke-width="34"></path>
+            <path d="M80 90 C180 160 250 80 360 120 S520 80 650 135" fill="none" stroke="#e1eadf" stroke-width="28"></path>
+            <polyline points="375.5,493.4 359.2,476.4 375.9,468.1 348.3,457.8 330.9,440.5 294.6,434.5 273.5,437.0 302.7,421.7 288.2,406.7 266.4,392.3 270.3,380.9 306.1,374.0 317.5,356.5 321.0,337.0 324.9,320.3 296.6,313.8 282.2,302.3 266.1,293.0 283.0,276.5 287.9,263.0 278.5,245.0 264.7,229.5 241.6,219.7 215.0,211.6 179.5,210.4 152.8,218.6 150.0,233.3 124.5,239.0 129.2,222.0 136.0,204.9 165.3,198.7 204.1,196.5 216.4,179.2 197.0,179.0 171.3,174.2 154.6,171.1 120.7,174.6 97.0,184.9 74.3,193.6 43.6,185.2 70.2,176.6 94.7,166.6 113.9,152.4 149.2,150.7 179.1,155.4 208.9,154.4 242.5,145.5 264.8,142.2 291.9,133.0 283.9,120.1 264.9,106.9 231.6,113.3 216.9,124.7 193.3,136.5 159.7,130.5 155.1,113.7 173.1,97.2 180.9,79.8 188.4,60.6 183.0,41.7 191.9,26.6 230.8,28.0 265.7,31.3 262.6,33.0 226.4,28.7 189.1,27.6 206.9,43.0 242.5,45.3 279.9,50.1 316.2,57.1 351.9,56.0 373.0,70.3 402.7,80.8 433.8,84.7 453.5,95.2 465.6,107.4 482.2,104.3 502.4,87.2 528.1,77.1 558.8,83.8 598.1,86.7 577.3,89.5 540.9,96.4 515.4,109.1 544.8,109.6 585.0,109.9 625.3,108.8 665.0,110.7 651.6,115.7 616.3,125.0 588.2,139.0 562.9,148.0 527.2,150.8 489.4,152.6 457.9,161.5 429.7,158.2 404.5,154.5 396.5,173.5 401.8,194.0 417.5,212.0 440.5,226.8 468.7,237.2 506.4,244.2 539.3,254.4 568.8,267.1 572.6,276.5 596.9,286.0 595.6,296.3 606.5,301.7 638.3,296.8 614.5,312.4 640.6,310.3 612.8,326.2 588.9,343.2 603.1,346.1 588.8,357.9 551.6,355.9 521.1,339.9 491.0,341.4 483.7,325.1 485.4,309.8 495.9,301.8 522.9,291.6 524.0,279.0 496.6,266.2 462.8,260.0 434.1,272.5 416.5,290.9 387.2,304.3 376.9,314.7 383.2,332.9 392.5,348.7 407.7,362.5 390.9,377.6 402.4,396.9 394.6,417.3 358.1,425.5 316.5,423.0 282.8,431.9 280.0,441.2 318.4,437.0 343.8,450.9 362.8,467.8 371.4,470.8" fill="none" stroke="#2f7f5c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></polyline>
+            <circle cx="375.5" cy="493.4" r="10" fill="#1f6e52"></circle>
+            <text x="390" y="499" font-size="18" font-weight="800" fill="#173f46">起终点</text>
+            <g fill="#fff" stroke="#b36b10" stroke-width="5">
+              <circle cx="254.7" cy="385.2" r="9"></circle><circle cx="164.1" cy="212.4" r="9"></circle><circle cx="59.6" cy="177.0" r="9"></circle><circle cx="179.1" cy="132.3" r="9"></circle><circle cx="508.8" cy="81.4" r="9"></circle><circle cx="488.3" cy="315.3" r="9"></circle>
+            </g>
+          </svg>
+        </div>
+        <div class="legend"><span>绿色：KMZ 轨迹</span><span>黄色点：照片打卡点</span><span>示意图按经纬度投影，非导航地图</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>徒步分段</h2>
+      <table>
+        <thead><tr><th>时间</th><th>路段</th><th>动作</th><th>天气提醒</th></tr></thead>
+        <tbody>
+          <tr><td data-label="时间" class="time">10:00-10:45</td><td data-label="路段">起点到第一段爬升</td><td data-label="动作">前 20 分钟压住速度，先适应竹林和土坡；第一小时不冲。</td><td data-label="天气">阴，约 25℃，UV 中等。</td></tr>
+          <tr><td data-label="时间" class="time">10:45-11:40</td><td data-label="路段">西侧山脊和林间坡路</td><td data-label="动作">补水一次，拍林道和山体视野；碎石路不要并排走。</td><td data-label="天气">风开始明显，山脊少停。</td></tr>
+          <tr><td data-label="时间" class="time">11:40-12:30</td><td data-label="路段">主爬升和乱石段</td><td data-label="动作">吃能量棒/饭团，遇到绳索或手脚并用路段，宁慢不抢。</td><td data-label="天气">12 点后有小毛毛雨信号。</td></tr>
+          <tr><td data-label="时间" class="time">12:30-13:15</td><td data-label="路段">高点视野段</td><td data-label="动作">核心打卡：江阴城区、湖面和长江方向。午餐控制 20 分钟。</td><td data-label="天气">UV 最高，阵风强，别贴边拍照。</td></tr>
+          <tr><td data-label="时间" class="time">13:15-14:30</td><td data-label="路段">东侧转南下撤</td><td data-label="动作">下坡比上坡更容易出事，膝盖不舒服就降速。</td><td data-label="天气">雨后路滑概率最高。</td></tr>
+          <tr><td data-label="时间" class="time">14:30-15:00</td><td data-label="路段">回到起点</td><td data-label="动作">回车边/打车点，换干衣，处理鞋底泥土。</td><td data-label="天气">阴，风仍偏大。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>白天风景与打卡点</h2>
+      <div class="photo-grid">
+        <article class="photo-card">
+          <img src="assets/web/meipian_cover.jpg" alt="公开游记中的定山飞马线轨迹示意和白天入口资料">
+          <div><h3>公开游记资料</h3><p>来自公开游记页面，用于补充真实线路资料；该页提到起点、山顶观景、乱石段和玉蟹潭等节点。</p></div>
+        </article>
+        <article class="photo-card wide">
+          <img src="assets/files/pic_1597973538.png" alt="飞马线白天高点俯瞰江阴城区和湖面">
+          <div><h3>高点俯瞰</h3><p>白天/傍晚高点视野，能看到江阴城区、湖面和远处长江方向，是最值得停留的打卡点。</p></div>
+        </article>
+        <article class="photo-card">
+          <img src="assets/files/pic_1597973683.png" alt="飞马线山脊白天视野">
+          <div><h3>山脊视野</h3><p>山脊段视野开阔，但当天午后阵风强，拍照后就走，不在边缘久站。</p></div>
+        </article>
+        <article class="photo-card">
+          <img src="assets/files/pic_1597976191.png" alt="飞马线白天林道和起步路段">
+          <div><h3>林道起步</h3><p>前半段以林道、竹林和土坡为主，体感会闷，水要按时间喝。</p></div>
+        </article>
+        <article class="photo-card">
+          <img src="assets/files/pic_1597976186.png" alt="飞马线白天林间路段">
+          <div><h3>林间穿行</h3><p>树荫路段适合短停，雨后注意树根和湿土。</p></div>
+        </article>
+        <article class="photo-card">
+          <img src="assets/files/pic_1597974130.png" alt="飞马线白天坡路和山体路段">
+          <div><h3>坡路和碎石</h3><p>公开游记提到部分下坡碎石容易滑，膝盖和鞋底抓地力要重点关注。</p></div>
+        </article>
+      </div>
+      <p class="source">图片说明：公开图来自美篇《体验江阴“定山飞马线”》可直连 JPG；其余为用户 KMZ 中筛选的白天线路照片。公开游记还确认了飞马线约 8.5-9 km、累计爬升 700-800 m、山顶观景和乱石/绳索等路况信息。</p>
+    </section>
+
+    <section>
+      <h2>补给、吃饭和装备</h2>
+      <div class="two">
+        <div>
+          <h3>路上吃喝</h3>
+          <ul class="compact-list">
+            <li>每人水 1.5-2 L；天气不热但 UV 高、风大，脱水不一定明显。</li>
+            <li>主食带饭团/三明治/贝果；能量补给带坚果、能量棒、巧克力。</li>
+            <li>带电解质片或运动饮料；12:30 左右在背风处吃午餐，控制 20 分钟。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>早晚餐</h3>
+          <ul class="compact-list">
+            <li>早餐在上海解决，别指望起点附近临时买齐。</li>
+            <li>自驾：下山后可进江阴市区吃本帮菜、面馆或商场餐饮。</li>
+            <li>高铁：16:10-17:40 吃早晚餐，18:15 前到江阴站更稳。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="two">
+        <div>
+          <h3>必须带</h3>
+          <ul class="compact-list">
+            <li>登山鞋、防晒帽、薄雨衣、备用袜子、干 T 恤、垃圾袋。</li>
+            <li>充电宝、头灯或小手电、创可贴、碘伏棉签、个人常用药。</li>
+            <li>至少两台手机保存离线轨迹；起终点坐标提前发群里。</li>
+          </ul>
+        </div>
+        <div>
+          <h3>临场规则</h3>
+          <ul class="compact-list">
+            <li>12 点前明显下雨：缩短拍照停留，午餐移到下撤后。</li>
+            <li>13:30 仍未过最高点：取消后续长停，按轨迹下撤。</li>
+            <li>有人膝盖痛或抽筋：全队降速，不分开走，不切野路。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>资料来源：用户 KMZ 轨迹、中国铁路 12306 leftTicket 查询、Open-Meteo 多模型小时预报、OpenStreetMap 江阴站坐标、公开游记《体验江阴“定山飞马线”》。页面更新：2026-06-09。</p>
+  </footer>
+</body>
+</html>
